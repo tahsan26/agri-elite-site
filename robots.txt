@@ -1,3 +1,3 @@
 User-agent: *
 Disallow: /admin/
-Sitemap: https://agri-elite-arena.netlify.app/sitemap.xml
+Sitemap: https://agri-elite-arena.pages.dev/sitemap.xml
