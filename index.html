@@ -503,8 +503,33 @@ h.parentNode.insertBefore(a,h.nextSibling)}catch(e){}})();</script>
 
 <!-- AGRi Elite Arena voice assistant (added 2026-12-11) -->
 <style>
-elevenlabs-convai{--elevenlabs-convai-button-color:#B8860B;--elevenlabs-convai-button-text-color:#FFF8E1;filter:drop-shadow(0 10px 24px rgba(245,197,66,.35))}
+#agri-voice-wrap{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:6px;font-family:inherit}
+#agri-voice-btn{display:flex;align-items:center;gap:8px;border:none;cursor:pointer;background:linear-gradient(180deg,#FFE9A8,#F5C542);color:#231a00;font-weight:700;font-size:15px;padding:11px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(245,197,66,.4)}
+#agri-voice-btn:active{transform:scale(.97)}
+#agri-voice-close{width:26px;height:26px;border:none;border-radius:50%;cursor:pointer;background:rgba(10,46,34,.85);color:#fff;font-size:15px;line-height:1}
+#agri-voice-panel{display:none}
+elevenlabs-convai{--elevenlabs-convai-button-color:#B8860B;--elevenlabs-convai-button-text-color:#FFF8E1}
+@media(max-width:640px){#agri-voice-wrap{right:12px;bottom:12px}#agri-voice-btn{font-size:14px;padding:10px 15px}}
 </style>
+<div id="agri-voice-wrap">
+  <button id="agri-voice-btn" type="button" aria-label="বাংলায় কথা বলো">🎙️ কথা বলো</button>
+  <button id="agri-voice-close" type="button" aria-label="বন্ধ করো">×</button>
+</div>
+<div id="agri-voice-panel">
 <elevenlabs-convai agent-id="agent_0201m9ghgy99egr8twjvq22f5adh" action-text="কথা বলো" start-call-text="কথা শুরু করো" end-call-text="কথা শেষ করো" expand-text="খুলুন" listening-text="শুনছি..." speaking-text="বলছি..."></elevenlabs-convai>
-<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</div>
+<script>
+(function(){
+  var wrap=document.getElementById('agri-voice-wrap'),btn=document.getElementById('agri-voice-btn'),
+      close=document.getElementById('agri-voice-close'),panel=document.getElementById('agri-voice-panel'),loaded=false;
+  if(sessionStorage.getItem('agriVoiceHidden')==='1'){wrap.style.display='none';}
+  btn.addEventListener('click',function(){
+    panel.style.display='block';wrap.style.display='none';
+    if(!loaded){loaded=true;var sc=document.createElement('script');sc.src='https://unpkg.com/@elevenlabs/convai-widget-embed';sc.async=true;document.body.appendChild(sc);}
+  });
+  close.addEventListener('click',function(){
+    wrap.style.display='none';sessionStorage.setItem('agriVoiceHidden','1');
+  });
+})();
+</script>
 </body></html>
