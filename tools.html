@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Tools — AGRi Elite Arena</title>
+<meta name="description" content="CGPA calculator, routine planner, mastery map, flashcards and daily challenge for HSTU Agriculture students. Free, no sign-up.">
+<link rel="canonical" href="https://agri-elite-arena.pages.dev/tools.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:#07140d;color:#eef7f0}
+a{color:#a3e635}.wrap{max-width:1120px;margin:auto;padding:24px 18px 64px}
+header{padding:42px 0 18px}.badge{display:inline-block;background:#12351f;color:#a3e635;border:1px solid #2b6b3f;padding:6px 12px;border-radius:999px;font-size:13px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:16px 0 10px}h1 span{color:#a3e635}.sub{color:#b9cfbe;max-width:720px;font-size:18px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:26px}
+.card{background:linear-gradient(160deg,#0d2416,#0a1a10);border:1px solid #1f4d2e;border-radius:20px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card h2{margin:0 0 8px;font-size:22px}.card p{color:#b9cfbe;line-height:1.55}
+label{display:block;font-size:14px;color:#cfe6d4;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #2b6b3f;background:#07140d;color:#fff;font-size:16px}
+button{background:#a3e635;color:#07140d;border:0;padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer;margin-top:14px}button.ghost{background:transparent;color:#a3e635;border:1px solid #a3e635}
+.out{font-size:28px;font-weight:800;color:#f5c542;margin-top:14px}.small{font-size:13px;color:#9db8a5}
+.bar{height:10px;background:#12351f;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#65a30d,#a3e635,#f5c542)}
+.flash{min-height:150px;display:grid;place-items:center;text-align:center;background:#07140d;border:1px dashed #2b6b3f;border-radius:16px;padding:20px;font-size:20px;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap}.pill{background:#12351f;border-radius:999px;padding:6px 12px;font-size:13px}
+footer{color:#9db8a5;margin-top:36px}.back{font-weight:700}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header><span class="badge">✦ নতুন · সম্পূর্ণ ফ্রি · Sign-up লাগবে না</span>
+<h1>Student <span>Tools</span></h1>
+<p class="sub">CGPA হিসাব, routine পরিকল্পনা, topic mastery, flashcard revision আর daily challenge — সব এক পেজে। আপনার তথ্য শুধু আপনার browser-এই থাকে।</p>
+<p><a class="back" href="/">← AGRi Elite Arena হোমে ফিরুন</a></p></header>
+
+<div class="grid">
+<section class="card"><h2>🎓 CGPA Calculator</h2><p>প্রতি course-এর credit ও grade point যোগ করুন।</p>
+<div id="cgpaRows"></div><div class="row"><button class="ghost" onclick="addRow()">+ Course যোগ করুন</button><button onclick="calc()">CGPA হিসাব করুন</button></div>
+<div class="out" id="cgpaOut">—</div><p class="small">উদাহরণ: 3 credit, grade point 3.75</p></section>
+
+<section class="card"><h2>🗓️ Routine / Semester Planner</h2><p>আজকের পড়ার পরিকল্পনা লিখে রাখুন — browser-এ save থাকবে।</p>
+<label>আজকের লক্ষ্য</label><textarea id="plan" rows="4" placeholder="যেমন: AGN 101 — Soil classification, ৪৫ মিনিট"></textarea>
+<button onclick="savePlan()">Save করুন</button><p class="small" id="planMsg"></p></section>
+
+<section class="card"><h2>🗺️ Mastery Map</h2><p>কোন topic কতটা আয়ত্ত হয়েছে নিজে মূল্যায়ন করুন।</p><div id="mastery"></div></section>
+
+<section class="card"><h2>🃏 Flashcards · Spaced Repetition</h2><p>Card-এ click করলে উত্তর দেখবেন। “মনে আছে / আবার দেখব” অনুযায়ী পরের revision ঠিক হবে।</p>
+<div class="flash" id="flash" onclick="flip()"></div>
+<div class="row"><button onclick="grade(true)">✓ মনে আছে</button><button class="ghost" onclick="grade(false)">↻ আবার দেখব</button></div>
+<p class="small" id="flashMsg"></p></section>
+
+<section class="card"><h2>🔥 Daily Challenge + Streak Freeze</h2><p>প্রতিদিন ৫ মিনিটের ছোট challenge শেষ করে streak ধরে রাখুন। একদিন miss হলে freeze ব্যবহার করুন।</p>
+<div class="row"><span class="pill">Streak: <b id="streak">0</b> দিন</span><span class="pill">Freeze: <b id="freeze">1</b>টি</span></div>
+<p id="challenge"></p><div class="row"><button onclick="doneToday()">আজকের challenge শেষ ✓</button><button class="ghost" onclick="useFreeze()">Streak Freeze ব্যবহার</button></div>
+<p class="small" id="streakMsg"></p></section>
+
+<section class="card"><h2>📚 আরও পড়ুন</h2><p>আগের সব notes, quiz আর library আগের মতোই আছে — এই পেজটি শুধু নতুন সংযোজন।</p>
+<div class="row"><a class="pill" href="/agn101.html">AGN 101</a><a class="pill" href="/agf101.html">AGF 101</a><a class="pill" href="/library.html">Library</a><a class="pill" href="/course.html">Courses</a><a class="pill" href="/portal.html">Student Portal</a></div></section>
+</div>
+<footer>AGRi Elite Arena · Prepared by Mahfuz R. Shanto · এই tools-এর তথ্য server-এ পাঠানো হয় না।</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+// CGPA
+function addRow(c='',g=''){const d=document.createElement('div');d.className='row';d.innerHTML=`<input type="number" step="0.5" min="0" placeholder="Credit" value="${c}" aria-label="Credit"><input type="number" step="0.01" min="0" max="4" placeholder="Grade point" value="${g}" aria-label="Grade point">`; $('cgpaRows').appendChild(d)}
+addRow(3,3.75);addRow(2,3.5);addRow();
+function calc(){let tc=0,tp=0;document.querySelectorAll('#cgpaRows .row').forEach(r=>{const[c,g]=[...r.querySelectorAll('input')].map(i=>parseFloat(i.value));if(c>0&&g>=0){tc+=c;tp+=c*g}});$('cgpaOut').textContent=tc?('CGPA '+(tp/tc).toFixed(2)+' / 4.00'):'Credit ও grade point দিন'}
+// Planner
+$('plan').value=localStorage.getItem('agri-plan')||'';
+function savePlan(){localStorage.setItem('agri-plan',$('plan').value);$('planMsg').textContent='✓ Save হয়েছে — এই browser-এই থাকবে।'}
+// Mastery
+const topics=['Soil classification','Weather & climate','Crop production','Plant physiology','Agricultural economics'];
+let mastery=JSON.parse(localStorage.getItem('agri-mastery')||'{}');
+topics.forEach(t=>{const v=mastery[t]??30;const d=document.createElement('div');d.innerHTML=`<label>${t} — <b>${v}%</b></label><input type="range" min="0" max="100" value="${v}"><div class="bar"><i style="width:${v}%"></i></div>`;
+d.querySelector('input').oninput=e=>{mastery[t]=+e.target.value;localStorage.setItem('agri-mastery',JSON.stringify(mastery));d.querySelector('b').textContent=e.target.value+'%';d.querySelector('i').style.width=e.target.value+'%'};$('mastery').appendChild(d)});
+// Flashcards
+const cards=[['মাটির pH কম হলে তাকে কী বলে?','অম্লীয় (acidic) মাটি'],['Photosynthesis-এর প্রধান উৎপাদ কী?','Glucose ও Oxygen'],['Zinc-এর অভাবে ধানে কোন লক্ষণ দেখা যায়?','Khaira রোগ — পাতায় বাদামি দাগ'],['আয়াতুল কুরসি কোন সূরায়?','সূরা আল-বাকারা, ২:২৫৫'],['CGPA-তে A grade-এর point কত (4.00 scale)?','4.00']];
+let ci=+(localStorage.getItem('agri-card')||0),show=false;
+function render(){$('flash').textContent=show?cards[ci%cards.length][1]:cards[ci%cards.length][0];$('flashMsg').textContent='Card '+(ci%cards.length+1)+' / '+cards.length+(show?'':' — উত্তরের জন্য click করুন')}
+function flip(){show=!show;render()}
+function grade(ok){ci+= ok?1:0; if(!ok){/* repeat same card later in session */ cards.push(cards[ci%cards.length]); ci++} localStorage.setItem('agri-card',ci);show=false;render();$('flashMsg').textContent=ok?'দারুণ! পরের card।':'ঠিক আছে, এই card আবার আসবে।'}
+render();
+// Daily challenge
+const challenges=['AGN 101 থেকে ৫টি MCQ সমাধান করুন','একটি topic-এর flashcard ৫ মিনিট revision দিন','গতকালের ভুলগুলো একবার দেখে নিন','একটি diagram এঁকে label করুন','আজকের class note ১০ লাইনে সারসংক্ষেপ লিখুন'];
+const today=new Date().toISOString().slice(0,10);
+$('challenge').textContent='আজ: '+challenges[new Date().getDate()%challenges.length];
+let st=JSON.parse(localStorage.getItem('agri-streak')||'{"n":0,"freeze":1,"last":""}');
+function showSt(){$('streak').textContent=st.n;$('freeze').textContent=st.freeze}showSt();
+function doneToday(){if(st.last===today){$('streakMsg').textContent='আজকেরটা আগেই শেষ করেছেন ✓';return}st.n++;st.last=today;localStorage.setItem('agri-streak',JSON.stringify(st));showSt();$('streakMsg').textContent='অভিনন্দন! Streak এখন '+st.n+' দিন 🔥'}
+function useFreeze(){if(st.freeze<1){$('streakMsg').textContent='Freeze বাকি নেই।';return}st.freeze--;st.last=today;localStorage.setItem('agri-streak',JSON.stringify(st));showSt();$('streakMsg').textContent='Freeze ব্যবহার হয়েছে — streak নিরাপদ।'}
+</script></body></html>
