@@ -141,6 +141,13 @@ html[data-theme="dark"] .homebar{background:rgba(6,35,27,.92);border-color:#1749
 <p><a class="back" href="/">← AGRi Elite Arena হোমে ফিরুন</a></p></header>
 
 <div class="grid">
+<section class="card cert-featured" id="certificateCard"><h2>🏅 Completion Certificate <span class="newtag">NEW</span></h2><p>নিজের পড়া শেষের ছোট্ট স্বীকৃতি — এটি AGRi completion badge, বিশ্ববিদ্যালয়ের certificate নয়।</p>
+<label>আপনার নাম</label><input id="certName" placeholder="আপনার নাম">
+<label>Course / Topic</label><input id="certCourse" placeholder="AGN 101 revision"><label>Achievement / Score (ঐচ্ছিক)</label><input id="certScore" placeholder="যেমন: 90% · Excellent">
+<button type="button" onclick="certMake()">Certificate তৈরি করুন</button>
+<canvas class="cert" id="certCanvas" width="1600" height="1130" aria-label="Certificate preview"></canvas>
+<div class="row"><button type="button" class="ghost" onclick="certDownload()">⬇ PNG download</button></div></section>
+<section class="card cert-featured cert-verify" id="certVerifyCard"><h2>🔎 Certificate Verification <span class="newtag">NEW</span></h2><p>Certificate-এর QR scan করলে এখানে তথ্য দেখাবে। ID লিখেও যাচাই করতে পারবেন (এই browser-এ তৈরি হলে)।</p><label>Certificate ID</label><input id="verifyId" placeholder="AGRi-2026-XXXXXX-1234"><button type="button" onclick="certVerify()">Verify করুন</button><div id="verifyOut" style="margin-top:14px;line-height:1.8"></div><p class="small">এটি AGRi completion badge-এর self-verification; বিশ্ববিদ্যালয়ের certificate নয়। QR-এ নাম/course/date encoded থাকে, checksum মিললে তথ্য অপরিবর্তিত বোঝা যায়।</p></section>
 <section class="card"><h2>🎓 CGPA Calculator</h2><p>প্রতি course-এর credit ও grade point যোগ করুন।</p>
 <div id="cgpaRows"></div><div class="row"><button class="ghost" onclick="addRow()">+ Course যোগ করুন</button><button onclick="calc()">CGPA হিসাব করুন</button></div>
 <div class="out" id="cgpaOut">—</div><p class="small">উদাহরণ: 3 credit, grade point 3.75</p></section>
@@ -187,12 +194,7 @@ html[data-theme="dark"] .homebar{background:rgba(6,35,27,.92);border-color:#1749
 <label>Challenge</label><select id="friendTask"><option>আজ ৫টি MCQ শেষ করা</option><option>১০টি flashcard revision</option><option>৩০ মিনিট mock exam</option><option>একটি diagram এঁকে label করা</option></select>
 <button type="button" onclick="friendCopy()">Challenge copy করুন</button><p class="small" id="friendMsg"></p></section>
 
-<section class="card"><h2>🏅 Completion Certificate <span class="newtag">NEW</span></h2><p>নিজের পড়া শেষের ছোট্ট স্বীকৃতি — এটি AGRi completion badge, বিশ্ববিদ্যালয়ের certificate নয়।</p>
-<label>আপনার নাম</label><input id="certName" placeholder="আপনার নাম">
-<label>Course / Topic</label><input id="certCourse" placeholder="AGN 101 revision"><label>Achievement / Score (ঐচ্ছিক)</label><input id="certScore" placeholder="যেমন: 90% · Excellent">
-<button type="button" onclick="certMake()">Certificate তৈরি করুন</button>
-<canvas class="cert" id="certCanvas" width="1600" height="1130" aria-label="Certificate preview"></canvas>
-<div class="row"><button type="button" class="ghost" onclick="certDownload()">⬇ PNG download</button></div></section>
+
 
 <section class="card"><h2>🧭 আজ কী পড়ব? <span class="newtag">NEW</span></h2><p>Mastery ও streak দেখে আজকের সবচেয়ে কাজের ৩টি ধাপ সাজিয়ে দেবে।</p><button type="button" onclick="todayPlan()">আজকের plan বানান</button><div id="todayOut" style="margin-top:14px;line-height:1.8"></div></section>
 
@@ -207,7 +209,7 @@ html[data-theme="dark"] .homebar{background:rgba(6,35,27,.92);border-color:#1749
 <section class="card"><h2>🏆 Achievement Badges <span class="newtag">NEW</span></h2><p>Streak, XP ও mastery অনুযায়ী badge unlock হবে।</p><button type="button" onclick="badgesShow()">Badge দেখুন</button><div class="badgegrid" id="badgeOut" style="margin-top:14px"></div></section>
 
 
-<section class="card" id="certVerifyCard"><h2>🔎 Certificate Verification <span class="newtag">NEW</span></h2><p>Certificate-এর QR scan করলে এখানে তথ্য দেখাবে। ID লিখেও যাচাই করতে পারবেন (এই browser-এ তৈরি হলে)।</p><label>Certificate ID</label><input id="verifyId" placeholder="AGRi-2026-XXXXXX-1234"><button type="button" onclick="certVerify()">Verify করুন</button><div id="verifyOut" style="margin-top:14px;line-height:1.8"></div><p class="small">এটি AGRi completion badge-এর self-verification; বিশ্ববিদ্যালয়ের certificate নয়। QR-এ নাম/course/date encoded থাকে, checksum মিললে তথ্য অপরিবর্তিত বোঝা যায়।</p></section>
+
 <section class="card"><h2>🔥 Study Streak Calendar <span class="newtag">NEW</span></h2><p>প্রতিদিন পড়লে ✓ দিন — Duolingo-স্টাইল অভ্যাস, নিজের browser-এই থাকে।</p><div id="streakCal" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0"></div><button type="button" onclick="streakToday()">আজ পড়েছি ✓</button><p class="small" id="streakCalMsg"></p></section>
 <section class="card"><h2>⚡ 60-Second MCQ Sprint <span class="newtag">NEW</span></h2><p>দ্রুত recall যাচাই — 10 Minute School / Shikho-স্টাইল practice।</p><div id="mcqOut" style="line-height:1.8"></div><button type="button" onclick="mcqStart()">Sprint শুরু</button></section>
 <section class="card"><h2>🧮 Agri Unit Converter <span class="newtag">NEW</span></h2><p>বিঘা, একর, হেক্টর, কেজি/মন সহজে বদলান।</p><label>মান</label><input id="convVal" type="number" value="1"><label>একক</label><select id="convUnit"><option value="bigha">বিঘা → একর/হেক্টর</option><option value="acre">একর → বিঘা/হেক্টর</option><option value="kg">কেজি → মন</option></select><button type="button" onclick="convCalc()">হিসাব করুন</button><p id="convOut" style="line-height:1.8"></p></section>
@@ -1665,12 +1667,12 @@ window.refMake=function(){var a=document.getElementById('refAuthor').value.trim(
 <script id="agri-student-home-js">
 (function(){
 var cats=[
+{id:'cert',icon:'🏅',name:'Certificate ও Assignment',desc:'Completion badge, QR verification আর reference।',keys:['Completion Certificate','Certificate Verification','Reference Builder']},
 {id:'today',icon:'🌿',name:'আজকের পড়া',desc:'দিন শুরু করুন — আজ কী পড়বেন, focus আর streak এক জায়গায়।',keys:['আজ কী পড়ব','Focus Sprint','Daily Challenge','Study Streak','Routine']},
 {id:'exam',icon:'🎯',name:'পরীক্ষা প্রস্তুতি',desc:'Mock, countdown, MCQ আর ভুল থেকে শেখা।',keys:['Mock Exam','Exam Countdown','Exam Day','MCQ Sprint','Error Log','Weak-Topic']},
 {id:'revision',icon:'🧠',name:'Revision ও মুখস্থ',desc:'Flashcard, game, audio আর spaced repetition দিয়ে মনে রাখুন।',keys:['Flashcards','Match Game','Audio Revision','Spaced Revision','Notes Summarizer','Doubt Note']},
 {id:'plan',icon:'🗓️',name:'পরিকল্পনা ও হিসাব',desc:'CGPA, mastery, study plan আর achievement।',keys:['CGPA','Smart Study','Mastery Map','Achievement','Friend Challenge']},
 {id:'agri',icon:'🌾',name:'Agri জ্ঞান',desc:'Crop calendar, glossary, formula আর unit converter।',keys:['Crop Calendar','Glossary','Unit Converter','Formula Sheet']},
-{id:'cert',icon:'🏅',name:'Certificate ও Assignment',desc:'Completion badge, QR verification আর reference।',keys:['Completion Certificate','Certificate Verification','Reference Builder']},
 {id:'more',icon:'📚',name:'আরও পড়ুন',desc:'Notes, library, courses আর Student Portal।',keys:['আরও পড়ুন']}
 ];
 var grid=document.querySelector('.grid'); if(!grid) return;
@@ -1747,5 +1749,19 @@ body{position:static!important;touch-action:pan-y!important}
 .homebar{position:static!important;top:auto!important;max-height:none!important;overflow:visible!important}
 .chips{touch-action:pan-x pan-y!important;overscroll-behavior-x:contain;overscroll-behavior-y:auto}
 .cat{scroll-margin-top:24px!important}
+</style>
+<style id="agri-cert-top">
+/* Certificate first: featured, tidy, student-friendly (light + dark) */
+#cat-cert{margin-top:28px}
+#cat-cert .cathead h2{font-size:26px}
+.card.cert-featured{border-top-color:#c9a227!important;box-shadow:0 22px 48px rgba(120,90,10,.16)!important}
+.card.cert-featured h2{font-size:23px!important}
+.card.cert-featured label{display:block;margin:14px 0 6px;font-weight:700;font-size:14.5px}
+.card.cert-featured input{width:100%}
+.card.cert-featured>button{width:100%;margin-top:16px}
+.card.cert-featured .row button{width:100%}
+#certificateCard{grid-column:1/-1}
+#certificateCard canvas.cert{display:block;width:100%;height:auto;margin-top:16px;border-radius:16px}
+@media(max-width:640px){#cat-cert .cathead h2{font-size:22px}.card.cert-featured h2{font-size:20px!important}}
 </style>
 </body></html>
