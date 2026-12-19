@@ -5,6 +5,11 @@
   var pill = document.getElementById('livePill');
   var text = document.getElementById('livePillText');
   if (!pill || !text) return;
+  /* Premium compact glass pill (smaller, refined) */
+  pill.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 7px 2px 6px;border-radius:999px;background:linear-gradient(135deg,rgba(6,40,29,.82),rgba(15,107,79,.72));-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);border:1px solid rgba(245,197,66,.55);color:#fff;font-family:"Hind Siliguri","Anek Bangla",sans-serif;font-weight:600;font-size:9.5px;line-height:1.35;letter-spacing:.02em;white-space:nowrap;box-shadow:0 1px 6px rgba(6,40,29,.28),inset 0 1px 0 rgba(255,255,255,.22);vertical-align:middle';
+  var dot = pill.querySelector('span');
+  if (dot && dot !== text) dot.style.cssText = 'width:5px;height:5px;flex:none;border-radius:50%;background:#7dffc4;box-shadow:0 0 0 0 rgba(125,255,196,.65);animation:livePulse 1.8s infinite';
+  text.style.cssText = 'opacity:.96';
   var bn = function (n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); };
   var showLive = function () { text.textContent = 'Live'; pill.hidden = false; };
   var show = function (n) {
