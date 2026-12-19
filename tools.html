@@ -125,7 +125,16 @@ html[data-theme="dark"] .back{background:linear-gradient(120deg,#f0a93a,#ffd88a)
 html[data-theme="dark"] footer{border-top-color:#17493a}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
-</head><body><button type="button" class="theme-toggle" id="themeToggle" aria-label="Light / dark mode বদলান" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☀️</span><span id="themeLabel">Light mode</span></button><div class="wrap">
+<style id="agri-student-home">
+.homebar{position:sticky;top:12px;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 20px 45px rgba(6,41,31,.13);margin:10px 0 34px}
+.homebar h2{font-family:'Anek Bangla',sans-serif;color:var(--deep);margin:0 0 4px;font-size:26px}.homebar p{color:var(--mute);margin:0 0 14px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}.searchrow input{flex:1;min-width:220px;font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{background:#fff!important;color:var(--g2)!important;border:1.5px solid var(--line)!important;box-shadow:none!important;padding:8px 15px!important;font-size:14.5px}.chip.on{background:linear-gradient(120deg,var(--g),#14c58a)!important;color:#fff!important;border-color:transparent!important}
+.cat{margin:42px 0 8px;scroll-margin-top:170px}.cathead{display:flex;align-items:end;justify-content:space-between;gap:16px;border-bottom:2px solid var(--line);padding-bottom:12px}.cathead h2{font-family:'Anek Bangla',sans-serif;font-size:32px;color:var(--deep);margin:0}.cathead p{color:var(--mute);margin:4px 0 0}.count{background:var(--mint);color:var(--g2);font-weight:800;border-radius:999px;padding:6px 13px;white-space:nowrap}
+.cat .grid{margin-top:22px!important}.hide{display:none!important}.noresult{text-align:center;padding:44px 20px;color:var(--mute);font-size:18px}
+html[data-theme="dark"] .homebar{background:rgba(6,35,27,.92);border-color:#17493a}html[data-theme="dark"] .homebar h2,html[data-theme="dark"] .cathead h2{color:#f2fbf6}html[data-theme="dark"] .chip{background:#0a2e22!important;color:#b9ecd4!important;border-color:#17493a!important}html[data-theme="dark"] .chip.on{color:#fff!important}html[data-theme="dark"] .count{background:#0f3d2c;color:#b9ecd4}html[data-theme="dark"] .cathead{border-color:#17493a}
+@media(max-width:640px){.homebar{top:8px;padding:15px}.cathead h2{font-size:26px}.cat{scroll-margin-top:230px}}
+</style></head><body><button type="button" class="theme-toggle" id="themeToggle" aria-label="Light / dark mode বদলান" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☀️</span><span id="themeLabel">Light mode</span></button><div class="wrap">
 <header><span class="badge">✦ নতুন · সম্পূর্ণ ফ্রি · Sign-up লাগবে না</span>
 <h1>Student <span>Tools</span></h1>
 <p class="sub">CGPA হিসাব, routine পরিকল্পনা, topic mastery, flashcard revision আর daily challenge — সব এক পেজে। আপনার তথ্য শুধু আপনার browser-এই থাকে।</p>
@@ -1653,4 +1662,51 @@ window.refMake=function(){var a=document.getElementById('refAuthor').value.trim(
  }catch(e){}
 })();
 </script>
-</body></html>
+<script id="agri-student-home-js">
+(function(){
+var cats=[
+{id:'today',icon:'🌿',name:'আজকের পড়া',desc:'দিন শুরু করুন — আজ কী পড়বেন, focus আর streak এক জায়গায়।',keys:['আজ কী পড়ব','Focus Sprint','Daily Challenge','Study Streak','Routine']},
+{id:'exam',icon:'🎯',name:'পরীক্ষা প্রস্তুতি',desc:'Mock, countdown, MCQ আর ভুল থেকে শেখা।',keys:['Mock Exam','Exam Countdown','Exam Day','MCQ Sprint','Error Log','Weak-Topic']},
+{id:'revision',icon:'🧠',name:'Revision ও মুখস্থ',desc:'Flashcard, game, audio আর spaced repetition দিয়ে মনে রাখুন।',keys:['Flashcards','Match Game','Audio Revision','Spaced Revision','Notes Summarizer','Doubt Note']},
+{id:'plan',icon:'🗓️',name:'পরিকল্পনা ও হিসাব',desc:'CGPA, mastery, study plan আর achievement।',keys:['CGPA','Smart Study','Mastery Map','Achievement','Friend Challenge']},
+{id:'agri',icon:'🌾',name:'Agri জ্ঞান',desc:'Crop calendar, glossary, formula আর unit converter।',keys:['Crop Calendar','Glossary','Unit Converter','Formula Sheet']},
+{id:'cert',icon:'🏅',name:'Certificate ও Assignment',desc:'Completion badge, QR verification আর reference।',keys:['Completion Certificate','Certificate Verification','Reference Builder']},
+{id:'more',icon:'📚',name:'আরও পড়ুন',desc:'Notes, library, courses আর Student Portal।',keys:['আরও পড়ুন']}
+];
+var grid=document.querySelector('.grid'); if(!grid) return;
+var cards=[].slice.call(grid.querySelectorAll(':scope > section.card'));
+var header=document.querySelector('header');
+var bar=document.createElement('div'); bar.className='homebar';
+bar.innerHTML='<h2>🏠 Student Home</h2><p>সব tool গোছানো আছে — খুঁজুন, অথবা category বেছে নিন।</p><div class="searchrow"><input id="toolSearch" type="search" placeholder="🔎 Tool খুঁজুন — যেমন CGPA, flashcard, পরীক্ষা…" aria-label="Tool খুঁজুন"><button type="button" class="ghost" id="toolClear">সব দেখুন</button></div><div class="chips" id="catChips"></div><p class="small" id="toolCount" style="margin-top:12px"></p>';
+header.parentNode.insertBefore(bar,header.nextSibling);
+var chips=document.getElementById('catChips');
+function chip(id,label){var b=document.createElement('button');b.type='button';b.className='chip'+(id==='all'?' on':'');b.textContent=label;b.dataset.cat=id;b.onclick=function(){setCat(id)};chips.appendChild(b)}
+chip('all','✦ সব tool'); cats.forEach(function(c){chip(c.id,c.icon+' '+c.name)});
+var groups={};
+cats.forEach(function(c){
+ var sec=document.createElement('section'); sec.className='cat'; sec.id='cat-'+c.id; sec.dataset.cat=c.id;
+ sec.innerHTML='<div class="cathead"><div><h2>'+c.icon+' '+c.name+'</h2><p>'+c.desc+'</p></div><span class="count"></span></div><div class="grid"></div>';
+ grid.parentNode.insertBefore(sec,grid); groups[c.id]=sec;
+});
+cards.forEach(function(card){
+ var h=(card.querySelector('h2')||{}).textContent||'';
+ var cat=cats.find(function(c){return c.keys.some(function(k){return h.indexOf(k)>-1})})||cats[3];
+ card.dataset.cat=cat.id; card.dataset.search=(h+' '+(card.querySelector('p')||{}).textContent).toLowerCase();
+ groups[cat.id].querySelector('.grid').appendChild(card);
+});
+grid.remove();
+var active='all';
+function apply(){
+ var q=document.getElementById('toolSearch').value.trim().toLowerCase(); var shown=0;
+ cards.forEach(function(card){var ok=(active==='all'||card.dataset.cat===active)&&(!q||card.dataset.search.indexOf(q)>-1);card.classList.toggle('hide',!ok);if(ok)shown++});
+ cats.forEach(function(c){var sec=groups[c.id];var n=[].slice.call(sec.querySelectorAll('.card:not(.hide)')).length;sec.querySelector('.count').textContent=n+'টি tool';sec.classList.toggle('hide',n===0)});
+ document.getElementById('toolCount').textContent=shown+'টি tool দেখানো হচ্ছে · মোট '+cards.length+'টি';
+ var nr=document.getElementById('noResult'); if(!nr){nr=document.createElement('div');nr.id='noResult';nr.className='noresult';bar.parentNode.insertBefore(nr,bar.nextSibling)}
+ nr.textContent=shown?'':'কিছু পাওয়া যায়নি — অন্য শব্দে খুঁজুন বা “সব দেখুন” চাপুন।'; nr.classList.toggle('hide',shown>0);
+}
+function setCat(id){active=id;[].forEach.call(chips.children,function(b){b.classList.toggle('on',b.dataset.cat===id)});apply(); if(id!=='all')document.getElementById('cat-'+id).scrollIntoView({behavior:'smooth'})}
+document.getElementById('toolSearch').addEventListener('input',apply);
+document.getElementById('toolClear').onclick=function(){document.getElementById('toolSearch').value='';setCat('all')};
+apply();
+})();
+</script></body></html>
