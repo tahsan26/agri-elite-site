@@ -1739,4 +1739,13 @@ input,select,textarea{min-height:48px}
 }
 </style>
 <script id="agri-tidy-v5-js">(function(){document.querySelectorAll('button:not([type])').forEach(function(b){b.type='button'});})();</script>
+<style id="agri-scroll-fix">
+/* Scroll fix: Student Home must never trap page scroll */
+html,body{height:auto!important;min-height:100%;overflow-y:visible!important;overflow-x:clip!important;overscroll-behavior-y:auto!important}
+body{position:static!important;touch-action:pan-y!important}
+.wrap{height:auto!important;max-height:none!important;overflow:visible!important}
+.homebar{position:static!important;top:auto!important;max-height:none!important;overflow:visible!important}
+.chips{touch-action:pan-x pan-y!important;overscroll-behavior-x:contain;overscroll-behavior-y:auto}
+.cat{scroll-margin-top:24px!important}
+</style>
 </body></html>
