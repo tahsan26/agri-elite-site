@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /admin/
+Disallow: /admin-analytics.html
 Sitemap: https://agri-elite-arena.pages.dev/sitemap.xml

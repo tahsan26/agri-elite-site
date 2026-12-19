@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Analytics · AGRi Elite Arena</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#06281d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",sans-serif;background:#f7f3e8;color:#12352a}
+header{background:linear-gradient(135deg,#06281d,#0f6b4f);color:#fff;padding:28px 20px 22px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1{font-family:Fraunces,serif;font-size:clamp(28px,5vw,44px);margin:0 0 6px}
+h1 em{color:#f5c542;font-style:normal}
+.sub{opacity:.88;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.card{background:#fff;border:1px solid #e5dcc3;border-top:4px solid #0f6b4f;border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(6,40,29,.07)}
+.card.gold{border-top-color:#f5c542}.card.mint{border-top-color:#14c58a}
+.label{font-size:14px;color:#5b7268;font-weight:600}
+.big{font-size:42px;font-weight:700;line-height:1.1;color:#06281d}
+.note{font-size:13px;color:#5b7268}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#14c58a;box-shadow:0 0 0 0 rgba(20,197,138,.6);animation:p 1.8s infinite;vertical-align:middle;margin-right:8px}
+@keyframes p{70%{box-shadow:0 0 0 10px rgba(20,197,138,0)}100%{box-shadow:0 0 0 0 rgba(20,197,138,0)}}
+h2{font-family:Fraunces,serif;color:#06281d;margin:26px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+td,th{padding:11px 14px;border-bottom:1px solid #eee5cd;text-align:left}
+th{background:#06281d;color:#fff}.num{text-align:right;font-weight:700}
+.bar{height:8px;background:#e9f4ee;border-radius:99px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#14c58a,#f5c542)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+a.btn{background:#06281d;color:#fff;text-decoration:none;padding:12px 18px;border-radius:999px;font-weight:700;border:1px solid rgba(245,197,66,.6)}
+a.btn.alt{background:#fff;color:#06281d}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;background:#fff;border:1px solid #e5dcc3;border-radius:16px;padding:16px}
+.col{flex:1;text-align:center;font-size:12px;color:#5b7268}
+.col i{display:block;background:linear-gradient(180deg,#14c58a,#0f6b4f);border-radius:8px 8px 0 0;margin:0 auto 6px;width:70%}
+footer{padding:26px 0 40px;color:#5b7268;font-size:14px}
+@media(max-width:560px){.big{font-size:34px}td,th{padding:9px}}
+</style></head><body>
+<header><div class="wrap"><h1>Admin <em>Analytics</em></h1>
+<p class="sub">AGRi Elite Arena · live visitor, page visit ও Clarity recording — এক জায়গায়। কারো IP বা পরিচয় এখানে নেই।</p></div></header>
+<main class="wrap">
+<div class="grid">
+<div class="card mint"><div class="label"><span class="dot"></span>এখন live পড়ছে</div><div class="big" id="live">—</div><div class="note">আসল সংখ্যা, সাথে সাথে বদলায়</div></div>
+<div class="card gold"><div class="label">মোট page visit</div><div class="big" id="total">—</div><div class="note">GoatCounter থেকে আসল সংখ্যা</div></div>
+<div class="card"><div class="label">আজকের visit</div><div class="big" id="today">—</div><div class="note" id="todayNote">Admin login থাকলে দেখাবে</div></div>
+<div class="card"><div class="label">Login করা student</div><div class="big" id="students">—</div><div class="note" id="studentsNote">Admin login থাকলে দেখাবে</div></div>
+</div>
+
+<h2>Microsoft Clarity — recording দেখো</h2>
+<p class="note">Recording Clarity-তেই জমা থাকে, এখান থেকে সরাসরি খুলবে। Sign in: mahfuzshanto2006@gmail.com। নাম ঢাকা থাকে, শুধু কোন page-এ কী click করছে দেখা যায়।</p>
+<div class="btns">
+<a class="btn" href="https://clarity.microsoft.com/projects/view/zvntjp7qu1/impressions" target="_blank" rel="noopener">Live recording খোলো</a>
+<a class="btn alt" href="https://clarity.microsoft.com/projects/view/zvntjp7qu1/dashboard" target="_blank" rel="noopener">Clarity dashboard</a>
+<a class="btn alt" href="https://clarity.microsoft.com/projects/view/zvntjp7qu1/heatmaps" target="_blank" rel="noopener">Heatmap</a>
+<a class="btn alt" href="https://agrielite.goatcounter.com/" target="_blank" rel="noopener">GoatCounter বিস্তারিত</a>
+</div>
+
+<h2>কোন page কতবার দেখা হয়েছে</h2>
+<table><thead><tr><th>Page</th><th></th><th class="num">Visit</th></tr></thead><tbody id="pages"><tr><td colspan="3">লোড হচ্ছে…</td></tr></tbody></table>
+
+<h2>শেষ ৭ দিনের visit</h2>
+<div class="chart" id="chart"><p class="note">Admin হিসেবে login করা থাকলে প্রতিদিনের আসল chart এখানে আসবে। না থাকলে উপরের GoatCounter বোতামে প্রতিদিনের হিসাব দেখো।</p></div>
+
+<h2>Device ভাগ</h2>
+<div class="card" id="device"><span class="note">Admin login থাকলে mobile/computer ভাগ এখানে আসবে। Clarity dashboard-এও device/browser ভাগ দেখা যায়।</span></div>
+
+<footer>এই page search-এ আসবে না (noindex)। Visitor-এর IP address বা পরিচয় সংগ্রহ/দেখানো হয় না — শুধু সংখ্যা, page আর device ভাগ। · <a href="/">Homepage</a> · <a href="/portal">Student Portal</a></footer>
+</main>
+<script>
+var bn=function(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+var fmt=function(n){return bn(Number(n).toLocaleString('en-IN'))};
+/* Live presence (same anonymous channel as homepage pill) */
+(function(){var C=window.AGRI_CFG,el=document.getElementById('live');if(!C){el.textContent='Live';return}
+try{var host=C.url.replace(/^https?:\/\//,''),ws=new WebSocket('wss://'+host+'/realtime/v1/websocket?apikey='+encodeURIComponent(C.key)+'&vsn=1.0.0'),
+topic='realtime:agri-live-presence',key='admin-'+Math.random().toString(36).slice(2,10),pres={},ref=0;
+var send=function(e,p){ws.send(JSON.stringify({topic:topic,event:e,payload:p||{},ref:String(++ref)}))};
+var show=function(){var n=Object.keys(pres).length;el.textContent=n>=1?bn(n)+' জন':'Live'};
+ws.onopen=function(){send('phx_join',{config:{broadcast:{self:false},presence:{key:key}}})};
+ws.onmessage=function(ev){var m;try{m=JSON.parse(ev.data)}catch(e){return}
+if(m.event==='phx_reply'&&m.payload&&m.payload.status==='ok'&&!ws._t){ws._t=1;send('presence',{event:'track',payload:{online_at:new Date().toISOString()}})}
+if(m.event==='presence_state'){pres=m.payload||{};show()}
+if(m.event==='presence_diff'&&m.payload){var j=m.payload.joins||{},l=m.payload.leaves||{};Object.keys(j).forEach(function(k){pres[k]=j[k]});Object.keys(l).forEach(function(k){delete pres[k]});show()}};
+ws.onerror=function(){el.textContent='Live'};ws.onclose=function(){el.textContent='Live'};
+setInterval(function(){if(ws.readyState===1)ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++ref)}))},25000);
+}catch(e){el.textContent='Live'}})();
+/* GoatCounter public counts: total + per page */
+(function(){var base='https://agrielite.goatcounter.com/counter/';
+var get=function(p){return fetch(base+encodeURIComponent(p)+'.json').then(function(r){return r.json()}).then(function(j){return parseInt(String(j.count).replace(/[^\d]/g,''),10)||0}).catch(function(){return 0})};
+get('TOTAL').then(function(n){document.getElementById('total').textContent=n?fmt(n):'—'});
+var pages=[['Homepage','/'],['AGN 101','/agn101.html','/agn101'],['AGF 101','/agf101.html','/agf101'],['SSC 101','/ssc101.html','/ssc101'],['SOC 101','/soc101.html','/soc101'],['Student Tools','/tools.html','/tools'],['Library','/library.html','/library'],['Student Portal','/portal.html','/portal'],['Soil Quiz','/soil-science-quiz.html','/soil-science-quiz'],['Assignment Cover','/assignment-cover.html','/assignment-cover']];
+Promise.all(pages.map(function(p){return Promise.all(p.slice(1).map(get)).then(function(a){return[p[0],a.reduce(function(x,y){return x+y},0)]})}))
+.then(function(rows){rows.sort(function(a,b){return b[1]-a[1]});var mx=Math.max.apply(null,rows.map(function(r){return r[1]}).concat([1]));
+document.getElementById('pages').innerHTML=rows.map(function(r){return '<tr><td>'+r[0]+'</td><td><div class="bar"><i style="width:'+Math.round(r[1]/mx*100)+'%"></i></div></td><td class="num">'+fmt(r[1])+'</td></tr>'}).join('')});
+})();
+/* Supabase aggregates only if an admin session token already exists in this browser */
+(function(){var C=window.AGRI_CFG;if(!C)return;var tok=null;
+try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('auth-token')>-1){var v=JSON.parse(localStorage.getItem(k));tok=v&&(v.access_token||(v.currentSession&&v.currentSession.access_token));if(tok)break}}}catch(e){}
+if(!tok)return;
+var H={apikey:C.key,Authorization:'Bearer '+tok};
+var since=new Date(Date.now()-7*864e5).toISOString();
+fetch(C.url+'/rest/v1/page_views?select=path,device,created_at&created_at=gte.'+since+'&limit=10000',{headers:H})
+.then(function(r){return r.ok?r.json():[]}).then(function(rows){
+if(!rows.length)return;
+var today=new Date().toDateString(),t=0,days={},dev={};
+rows.forEach(function(r){var d=new Date(r.created_at);if(d.toDateString()===today)t++;
+var key=d.toISOString().slice(0,10);days[key]=(days[key]||0)+1;dev[r.device||'unknown']=(dev[r.device||'unknown']||0)+1});
+document.getElementById('today').textContent=fmt(t);
+document.getElementById('todayNote').textContent='আজ, আসল সংখ্যা';
+var keys=Object.keys(days).sort(),mx=Math.max.apply(null,keys.map(function(k){return days[k]}));
+document.getElementById('chart').innerHTML=keys.map(function(k){return '<div class="col"><i style="height:'+Math.max(8,Math.round(days[k]/mx*105))+'px"></i>'+bn(k.slice(8))+'/'+bn(k.slice(5,7))+'<br><b>'+fmt(days[k])+'</b></div>'}).join('');
+document.getElementById('device').innerHTML=Object.keys(dev).map(function(d){return '<b>'+d+'</b>: '+fmt(dev[d])}).join(' &nbsp;·&nbsp; ');
+}).catch(function(){});
+fetch(C.url+'/rest/v1/profiles?select=id',{headers:Object.assign({Prefer:'count=exact',Range:'0-0'},H)})
+.then(function(r){var m=(r.headers.get('content-range')||'').split('/')[1];if(r.ok&&m&&m!=='*'&&+m>0){document.getElementById('students').textContent=fmt(+m);document.getElementById('studentsNote').textContent='Student Portal account'}}).catch(function(){});
+})();
+</script></body></html>
