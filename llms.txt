@@ -1,0 +1,15 @@
+# AGRi Elite Arena
+
+> Free study notes, past-question bank and revision tools for BSc Agriculture students at Hajee Mohammad Danesh Science & Technology University (HSTU / হাবিপ্রবি), Dinajpur, Bangladesh. Unofficial student initiative, not the university's official website.
+
+## Courses
+- [AGN 101](https://agri-elite-arena.pages.dev/agn101.html): Agronomy notes, past questions and answers
+- [AGF 101](https://agri-elite-arena.pages.dev/agf101.html): Agroforestry notes and past questions
+- [SSC 101](https://agri-elite-arena.pages.dev/ssc101.html): Soil Science notes and past questions
+- [SOC 101](https://agri-elite-arena.pages.dev/soc101.html): Sociology notes and past questions
+
+## Tools
+- [Student Tools](https://agri-elite-arena.pages.dev/tools.html): CGPA calculator, flashcards, study planner, certificate
+- [Library](https://agri-elite-arena.pages.dev/library.html): Notes and PDF library
+- [Assignment Cover Generator](https://agri-elite-arena.pages.dev/assignment-cover.html)
+- [Soil Science Quiz](https://agri-elite-arena.pages.dev/soil-science-quiz.html)
