@@ -60,7 +60,72 @@ html[data-theme="light"] .matchbtn{background:#f2f9ec;color:#12261a;border-color
 .badgegrid{display:flex;flex-wrap:wrap;gap:10px}.ach{border:1px solid #2b6b3f;border-radius:16px;padding:12px 14px;background:#12351f}
 html[data-theme="light"] .ach{background:#fff8e1;border-color:#e5c15c;color:#5b4300}
 .kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi .pill{font-size:15px;padding:9px 14px}
-</style></head><body><button type="button" class="theme-toggle" id="themeToggle" aria-label="Light / dark mode বদলান" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☀️</span><span id="themeLabel">Light mode</span></button><div class="wrap">
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style id="agri-premium-redesign">
+/* Premium redesign — homepage design language (Fraunces/Hind Siliguri/Sora, deep green, mint, gold) */
+:root{--ink:#0e2a21;--g:#0f6b4f;--g2:#0a4a37;--deep:#06291f;--mint:#d9f3e7;--gold:#f0a93a;--gold2:#ffd88a;--coral:#e2553d;--violet:#7b61ff;--sky:#1aa7c9;--bg:#f7faf8;--card:#fff;--mute:#5a6e65;--line:#dce7e0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',system-ui,sans-serif!important;background:radial-gradient(760px 420px at 92% -60px,rgba(123,97,255,.14),transparent 60%),radial-gradient(700px 400px at -80px 120px,rgba(20,197,138,.20),transparent 60%),radial-gradient(560px 320px at 55% 520px,rgba(240,169,58,.10),transparent 60%),var(--bg)!important;color:var(--ink)!important}
+.wrap{max-width:1180px!important;padding:0 20px 72px!important}
+header{position:relative;text-align:left;padding:76px 0 30px!important}
+.badge{display:inline-flex!important;align-items:center;gap:8px;background:#fff!important;border:1px solid var(--line)!important;color:var(--g2)!important;border-radius:999px;padding:7px 16px!important;font-weight:700;font-size:14px!important;box-shadow:0 6px 18px rgba(15,107,79,.10)}
+h1{font-family:'Fraunces',serif!important;font-weight:800;font-size:clamp(48px,7.5vw,84px)!important;line-height:1.0!important;letter-spacing:-.025em;color:var(--deep)!important;margin:22px 0 14px!important}
+h1 span{font-style:italic;font-weight:500;background:linear-gradient(100deg,var(--g),#14c58a 55%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.sub{color:var(--mute)!important;font-size:19px!important;max-width:640px!important;line-height:1.65!important}
+.back{display:inline-flex;align-items:center;gap:6px;background:var(--deep);color:#fff!important;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:700;box-shadow:0 12px 26px rgba(6,41,31,.22);transition:.2s}
+.back:hover{transform:translateY(-2px);background:var(--g2)}
+.theme-toggle{position:fixed!important;top:16px;right:16px;z-index:60;background:rgba(255,255,255,.88)!important;backdrop-filter:blur(10px);border:1px solid var(--line)!important;color:var(--g2)!important;border-radius:999px!important;padding:10px 18px!important;font-family:'Hind Siliguri',sans-serif;font-weight:700;box-shadow:0 10px 26px rgba(6,41,31,.14);cursor:pointer}
+.toolnav{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 4px}
+.toolnav a{background:#fff;border:1px solid var(--line);color:var(--g2)!important;text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 15px;border-radius:999px;box-shadow:0 4px 14px rgba(15,107,79,.07);transition:.18s}
+.toolnav a:hover{background:var(--mint);transform:translateY(-2px)}
+.grid{gap:22px!important;margin-top:30px!important}
+.card{position:relative;background:var(--card)!important;border:1px solid var(--line)!important;border-top:6px solid var(--g)!important;border-radius:22px!important;padding:26px!important;box-shadow:0 18px 42px rgba(6,41,31,.09)!important;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 54px rgba(6,41,31,.15)!important}
+.grid .card:nth-child(5n+2){border-top-color:var(--coral)!important}
+.grid .card:nth-child(5n+3){border-top-color:var(--violet)!important}
+.grid .card:nth-child(5n+4){border-top-color:var(--sky)!important}
+.grid .card:nth-child(5n+5){border-top-color:var(--gold)!important}
+.card h2{font-family:'Anek Bangla','Hind Siliguri',sans-serif;font-size:23px!important;font-weight:800;color:var(--deep)!important;margin-bottom:8px!important}
+.card p{color:var(--mute)!important;line-height:1.65!important}
+.newtag{background:linear-gradient(90deg,var(--coral),var(--gold))!important;color:#fff!important;font-family:'Sora',sans-serif;font-size:10.5px!important;letter-spacing:.07em;padding:3px 9px!important;border-radius:999px;vertical-align:middle}
+label{color:var(--g2)!important;font-weight:600}
+input,select,textarea{background:#fbfdfc!important;border:1.5px solid var(--line)!important;color:var(--ink)!important;border-radius:14px!important;padding:12px 14px!important;font-family:'Hind Siliguri',sans-serif;transition:.18s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#14c58a!important;box-shadow:0 0 0 4px rgba(20,197,138,.16)}
+button{background:linear-gradient(120deg,var(--g),#14c58a)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:12px 22px!important;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:16px;box-shadow:0 10px 22px rgba(15,107,79,.24);transition:.18s;cursor:pointer}
+button:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(15,107,79,.30)}
+button.ghost{background:#fff!important;color:var(--g2)!important;border:1.5px solid var(--line)!important;box-shadow:none}
+button.ghost:hover{background:var(--mint)!important}
+.out{font-family:'Sora',sans-serif;color:var(--g)!important}
+.bigtime{font-family:'Sora',sans-serif!important;color:var(--deep)!important}
+.small{color:var(--mute)!important}
+.pill{background:var(--mint)!important;color:var(--g2)!important;font-weight:600;padding:7px 14px!important}
+.bar{background:#e7f1ec!important;height:11px!important}
+.bar i{background:linear-gradient(90deg,var(--g),#14c58a,var(--gold))!important}
+.flash{background:linear-gradient(150deg,#f2fbf6,#eaf7f0)!important;border:1.5px dashed #9fd8bf!important;color:var(--deep)!important;border-radius:18px!important;font-weight:600}
+a{color:var(--g)}
+footer{color:var(--mute)!important;border-top:1px solid var(--line);padding-top:22px}
+#certTopBanner{margin:26px 0 4px;background:linear-gradient(120deg,#0a4a37,#0f6b4f 55%,#14c58a);color:#fff;border-radius:22px;padding:26px 28px;box-shadow:0 22px 48px rgba(6,41,31,.28);font-size:17.5px;line-height:1.75;border:1px solid rgba(255,216,138,.55)}
+#certTopBanner b{font-family:'Anek Bangla',sans-serif;font-size:21px}
+@media(max-width:640px){header{padding-top:84px!important}.card{padding:21px!important}.theme-toggle{top:12px;right:12px;padding:8px 14px!important}}
+/* Dark mode — deep green homepage palette */
+html[data-theme="dark"] body{background:radial-gradient(760px 420px at 92% -60px,rgba(123,97,255,.22),transparent 60%),radial-gradient(700px 400px at -80px 120px,rgba(20,197,138,.18),transparent 60%),#04150f!important;color:#e9f6ef!important}
+html[data-theme="dark"] h1{color:#f2fbf6!important}
+html[data-theme="dark"] .sub,html[data-theme="dark"] .card p,html[data-theme="dark"] .small,html[data-theme="dark"] footer{color:#a9c6b8!important}
+html[data-theme="dark"] .badge,html[data-theme="dark"] .toolnav a{background:#0a2e22!important;border-color:#17493a!important;color:#b9ecd4!important}
+html[data-theme="dark"] .card{background:linear-gradient(160deg,#0a2e22,#06231b)!important;border-color:#17493a!important;box-shadow:0 18px 42px rgba(0,0,0,.42)!important}
+html[data-theme="dark"] .card h2,html[data-theme="dark"] .bigtime{color:#f2fbf6!important}
+html[data-theme="dark"] label{color:#b9ecd4!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#04150f!important;border-color:#17493a!important;color:#fff!important}
+html[data-theme="dark"] button.ghost{background:transparent!important;color:#7ee8bd!important;border-color:#1f6b52!important}
+html[data-theme="dark"] .pill{background:#0f3d2c!important;color:#b9ecd4!important}
+html[data-theme="dark"] .flash{background:#04150f!important;border-color:#1f6b52!important;color:#e9f6ef!important}
+html[data-theme="dark"] .theme-toggle{background:rgba(10,46,34,.9)!important;border-color:#17493a!important;color:#ffd88a!important}
+html[data-theme="dark"] .back{background:linear-gradient(120deg,#f0a93a,#ffd88a);color:#2b1d00!important}
+html[data-theme="dark"] footer{border-top-color:#17493a}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head><body><button type="button" class="theme-toggle" id="themeToggle" aria-label="Light / dark mode বদলান" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☀️</span><span id="themeLabel">Light mode</span></button><div class="wrap">
 <header><span class="badge">✦ নতুন · সম্পূর্ণ ফ্রি · Sign-up লাগবে না</span>
 <h1>Student <span>Tools</span></h1>
 <p class="sub">CGPA হিসাব, routine পরিকল্পনা, topic mastery, flashcard revision আর daily challenge — সব এক পেজে। আপনার তথ্য শুধু আপনার browser-এই থাকে।</p>
@@ -1552,5 +1617,40 @@ window.checkSave=function(){var v=[].map.call(document.querySelectorAll('#checkL
 function errRender(){var a=[];try{a=JSON.parse(localStorage.getItem('agri-errors')||'[]')}catch(e){}document.getElementById('errOut').innerHTML=a.length?'• '+a.map(esc).join('<br>• '):'এখনো কোনো ভুল যোগ হয়নি।'}
 window.errAdd=function(){var v=document.getElementById('errIn').value.trim();if(!v)return;var a=[];try{a=JSON.parse(localStorage.getItem('agri-errors')||'[]')}catch(e){}a.unshift(v);try{localStorage.setItem('agri-errors',JSON.stringify(a.slice(0,30)))}catch(e){}document.getElementById('errIn').value='';errRender()};errRender();
 window.refMake=function(){var a=document.getElementById('refAuthor').value.trim(),y=document.getElementById('refYear').value.trim(),t=document.getElementById('refTitle').value.trim();if(!a||!y||!t){document.getElementById('refOut').textContent='সব তথ্য দিন।';return}var r=a+' ('+y+'). '+t+'.';document.getElementById('refOut').textContent=r;if(navigator.clipboard)navigator.clipboard.writeText(r)};
+</script>
+
+<script id="agri-premium-redesign-js">
+(function(){
+ // Quick-jump chips from existing cards (navigation only, features untouched)
+ try{
+  var cards=document.querySelectorAll('.grid .card'), nav=document.createElement('nav');
+  nav.className='toolnav'; nav.setAttribute('aria-label','Tools quick jump');
+  var seen={};
+  cards.forEach(function(c,i){
+   var h=c.querySelector('h2'); if(!h) return;
+   if(!c.id) c.id='tool-'+(i+1);
+   var label=h.textContent.replace(/NEW/g,'').trim();
+   if(seen[label]) return; seen[label]=1;
+   var a=document.createElement('a'); a.href='#'+c.id; a.textContent=label; nav.appendChild(a);
+  });
+  var header=document.querySelector('header');
+  if(header&&nav.children.length) header.appendChild(nav);
+ }catch(e){}
+ // Certificate QR verification: big banner at top (copies existing verified result)
+ try{
+  var q=new URLSearchParams(location.search);
+  if(q.get('cert')){
+   setTimeout(function(){
+    var out=document.getElementById('verifyOut');
+    if(out&&out.innerHTML.trim()&&!document.getElementById('certTopBanner')){
+     var b=document.createElement('div'); b.id='certTopBanner'; b.innerHTML=out.innerHTML;
+     var wrap=document.querySelector('.wrap'), header=document.querySelector('header');
+     if(wrap&&header) wrap.insertBefore(b,header.nextSibling);
+     window.scrollTo({top:0,behavior:'smooth'});
+    }
+   },60);
+  }
+ }catch(e){}
+})();
 </script>
 </body></html>
