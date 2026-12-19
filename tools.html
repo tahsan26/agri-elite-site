@@ -45,6 +45,14 @@ body,.card,input,select,textarea,.flash,.pill{transition:background .35s ease,co
 html[data-theme="light"] .theme-toggle{background:linear-gradient(135deg,#ffffff,#fef9e7);color:#92600a;border-color:#e5c15c;box-shadow:0 12px 30px rgba(120,90,10,.18)}
 @media(max-width:560px){.theme-toggle{top:12px;right:12px;padding:9px 13px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){body,.card,input,select,textarea,.flash,.pill,.theme-toggle{transition:none}}
+</style><style id="agri-new-tools">
+.newtag{display:inline-block;background:linear-gradient(135deg,#a3e635,#f5c542);color:#07140d;font-weight:800;font-size:11px;padding:3px 9px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.bigtime{font-size:42px;font-weight:900;letter-spacing:1px;color:#f5c542;margin:10px 0}
+html[data-theme="light"] .bigtime{color:#b45309}
+.check{display:flex;gap:9px;align-items:flex-start;margin:9px 0;line-height:1.45}.check input{width:auto;margin-top:4px;accent-color:#65a30d}
+.season{border:1px dashed #2b6b3f;border-radius:14px;padding:14px;margin-top:12px;line-height:1.6}
+html[data-theme="light"] .season{border-color:#b9d9a8;background:#fbfef8}
+canvas.cert{width:100%;height:auto;border-radius:14px;border:1px solid #2b6b3f;margin-top:12px;background:#0d2416}
 </style></head><body><button type="button" class="theme-toggle" id="themeToggle" aria-label="Light / dark mode বদলান" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☀️</span><span id="themeLabel">Light mode</span></button><div class="wrap">
 <header><span class="badge">✦ নতুন · সম্পূর্ণ ফ্রি · Sign-up লাগবে না</span>
 <h1>Student <span>Tools</span></h1>
@@ -71,6 +79,39 @@ html[data-theme="light"] .theme-toggle{background:linear-gradient(135deg,#ffffff
 <div class="row"><span class="pill">Streak: <b id="streak">0</b> দিন</span><span class="pill">Freeze: <b id="freeze">1</b>টি</span></div>
 <p id="challenge"></p><div class="row"><button onclick="doneToday()">আজকের challenge শেষ ✓</button><button class="ghost" onclick="useFreeze()">Streak Freeze ব্যবহার</button></div>
 <p class="small" id="streakMsg"></p></section>
+
+<section class="card"><h2>⏱️ Mock Exam Timer <span class="newtag">NEW</span></h2><p>আসল পরীক্ষার মতো সময় ধরে উত্তর লিখুন। শেষে নিজেই rubric দিয়ে যাচাই করুন।</p>
+<label>সময় (মিনিট)</label><select id="mockMins"><option>30</option><option selected>60</option><option>120</option></select>
+<div class="bigtime" id="mockTimer">60:00</div>
+<div class="row"><button type="button" onclick="mockStart()">▶ শুরু</button><button type="button" class="ghost" onclick="mockPause()">⏸ বিরতি</button><button type="button" class="ghost" onclick="mockReset()">↺ Reset</button></div>
+<label>Answer-writing rubric — যা করেছেন tick দিন</label>
+<div id="rubric"></div><div class="out" id="rubricOut"></div></section>
+
+<section class="card"><h2>📊 Weak-Topic Report <span class="newtag">NEW</span></h2><p>Mastery Map-এর তথ্য থেকে কোন topic আগে revision দরকার, এক নজরে দেখুন।</p>
+<button type="button" onclick="weakReport()">Report তৈরি করুন</button><div id="weakOut" style="margin-top:14px;line-height:1.7"></div></section>
+
+<section class="card"><h2>🌾 Crop Calendar · AEZ ধারণা <span class="newtag">NEW</span></h2><p>বাংলাদেশের প্রধান ধান মৌসুম মাস অনুযায়ী দেখুন। এলাকা ও জাতভেদে সময় বদলাতে পারে — স্থানীয় নির্দেশনা যাচাই করুন।</p>
+<label>মাস বেছে নিন</label><input type="range" id="cropMonth" min="1" max="12" value="1" oninput="cropShow()">
+<div class="season" id="cropOut"></div></section>
+
+<section class="card"><h2>🔊 Audio Revision <span class="newtag">NEW</span></h2><p>Note লিখে শুনুন — bus/hostel-এ revision-এর জন্য। Voice আপনার device অনুযায়ী হবে।</p>
+<label>শোনার লেখা</label><textarea id="ttsText" rows="4" placeholder="এখানে ছোট note লিখুন…">মাটির pH কম হলে তাকে অম্লীয় মাটি বলে। Zinc-এর অভাবে ধানে khaira রোগ দেখা যায়।</textarea>
+<label>ভাষা</label><select id="ttsLang"><option value="bn-BD">বাংলা</option><option value="en-US">English</option></select>
+<label>গতি</label><input type="range" id="ttsRate" min="0.6" max="1.4" step="0.1" value="0.9">
+<div class="row"><button type="button" onclick="ttsPlay()">▶ শুনুন</button><button type="button" class="ghost" onclick="speechSynthesis.cancel()">⏹ থামান</button></div>
+<p class="small" id="ttsMsg"></p></section>
+
+<section class="card"><h2>🤝 Friend Challenge <span class="newtag">NEW</span></h2><p>বন্ধুর সঙ্গে ছোট পড়ার challenge ঠিক করে message copy করে পাঠান। কোনো তথ্য server-এ যায় না।</p>
+<label>বন্ধুর নাম</label><input id="friendName" placeholder="বন্ধুর নাম">
+<label>Challenge</label><select id="friendTask"><option>আজ ৫টি MCQ শেষ করা</option><option>১০টি flashcard revision</option><option>৩০ মিনিট mock exam</option><option>একটি diagram এঁকে label করা</option></select>
+<button type="button" onclick="friendCopy()">Challenge copy করুন</button><p class="small" id="friendMsg"></p></section>
+
+<section class="card"><h2>🏅 Completion Certificate <span class="newtag">NEW</span></h2><p>নিজের পড়া শেষের ছোট্ট স্বীকৃতি — এটি AGRi completion badge, বিশ্ববিদ্যালয়ের certificate নয়।</p>
+<label>আপনার নাম</label><input id="certName" placeholder="আপনার নাম">
+<label>Course / Topic</label><input id="certCourse" placeholder="AGN 101 revision">
+<button type="button" onclick="certMake()">Certificate তৈরি করুন</button>
+<canvas class="cert" id="certCanvas" width="1000" height="620" aria-label="Certificate preview"></canvas>
+<div class="row"><button type="button" class="ghost" onclick="certDownload()">⬇ PNG download</button></div></section>
 
 <section class="card"><h2>📚 আরও পড়ুন</h2><p>আগের সব notes, quiz আর library আগের মতোই আছে — এই পেজটি শুধু নতুন সংযোজন।</p>
 <div class="row"><a class="pill" href="/agn101.html">AGN 101</a><a class="pill" href="/agf101.html">AGF 101</a><a class="pill" href="/library.html">Library</a><a class="pill" href="/course.html">Courses</a><a class="pill" href="/portal.html">Student Portal</a></div></section>
@@ -113,4 +154,48 @@ function show(){var light=document.documentElement.dataset.theme==="light";i.tex
 b.addEventListener("click",function(){var next=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=next;try{localStorage.setItem("agri-tools-theme",next)}catch(e){}show()});
 show()})();
 </script>
-</body></html>
+<script id="agri-new-tools-js">
+(function(){
+var $=function(id){return document.getElementById(id)};
+// Mock timer + rubric
+var left=3600,timer=null;
+function fmt(){var m=Math.floor(left/60),x=left%60;$('mockTimer').textContent=(m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+window.mockReset=function(){clearInterval(timer);timer=null;left=+$('mockMins').value*60;fmt()};
+$('mockMins').addEventListener('change',mockReset);
+window.mockStart=function(){if(timer)return;timer=setInterval(function(){if(left>0){left--;fmt()}else{clearInterval(timer);timer=null;$('mockTimer').textContent='সময় শেষ!'}},1000)};
+window.mockPause=function(){clearInterval(timer);timer=null};
+var rub=['প্রশ্নের মূল শব্দ underline করেছি','আগে ছোট outline করেছি','সংজ্ঞা দিয়ে শুরু করেছি','Diagram / উদাহরণ দিয়েছি','Point আকারে সাজিয়েছি','শেষে conclusion লিখেছি'];
+rub.forEach(function(r,i){var d=document.createElement('label');d.className='check';d.innerHTML='<input type="checkbox" class="rub"> <span>'+r+'</span>';$('rubric').appendChild(d)});
+document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('rub')){var n=document.querySelectorAll('.rub:checked').length;$('rubricOut').textContent='Rubric score: '+n+' / '+rub.length+(n===rub.length?' — দারুণ!':'')}});
+fmt();
+// Weak topic
+window.weakReport=function(){var m={};try{m=JSON.parse(localStorage.getItem('agri-mastery')||'{}')}catch(e){}
+var rows=Object.keys(m).map(function(k){return[k,+m[k]||0]}).sort(function(a,b){return a[1]-b[1]});
+if(!rows.length){$('weakOut').innerHTML='আগে উপরের <b>Mastery Map</b>-এ slider দিয়ে নিজের অবস্থা বসান, তারপর report দেখুন।';return}
+$('weakOut').innerHTML=rows.map(function(r){var tag=r[1]<40?'🔴 আগে revision':r[1]<70?'🟡 আরও practice':'🟢 ভালো অবস্থা';return '<div><b>'+r[0]+'</b> — '+r[1]+'% · '+tag+'</div>'}).join('')+'<p><b>আজকের পরামর্শ:</b> সবার আগে “'+rows[0][0]+'” ২৫ মিনিট revision দিন।</p>'};
+// Crop calendar (general seasons)
+var months=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+var crop=['বোরো চারা রোপণের সময়','বোরো পরিচর্যা ও সেচ','বোরো বাড়ন্ত পর্যায়, আউশ বপন শুরু','আউশ পরিচর্যা, বোরো পাকতে শুরু','বোরো কাটা, আউশ বাড়ন্ত','আমন বীজতলা, আউশ কাটা শুরু','আমন চারা রোপণ','আমন পরিচর্যা','আমন বাড়ন্ত, নাবি আমন রোপণ শেষদিকে','আমন শীষ বের হওয়ার সময়','আমন কাটা শুরু, বোরো বীজতলা','আমন কাটা, বোরো বীজতলা পরিচর্যা'];
+window.cropShow=function(){var i=+$('cropMonth').value-1;$('cropOut').innerHTML='<b>'+months[i]+'</b><br>'+crop[i]+'<br><span class="small">সাধারণ মৌসুম-ধারণা; AEZ, জাত ও স্থানীয় আবহাওয়া অনুযায়ী বদলাতে পারে।</span>'};
+cropShow();
+// TTS
+window.ttsPlay=function(){if(!('speechSynthesis' in window)){$('ttsMsg').textContent='এই browser-এ audio voice পাওয়া যাচ্ছে না।';return}
+speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($('ttsText').value);u.lang=$('ttsLang').value;u.rate=+$('ttsRate').value;speechSynthesis.speak(u);$('ttsMsg').textContent='▶ বাজছে… বাংলা voice না থাকলে device অন্য voice ব্যবহার করতে পারে।'};
+// Friend challenge
+window.friendCopy=function(){var n=$('friendName').value.trim()||'বন্ধু';var t=n+', তোমাকে AGRi Elite Arena Friend Challenge দিলাম: '+$('friendTask').value+'। শেষ করে আমাকে জানাও! https://agri-elite-arena.pages.dev/tools.html';
+function done(){$('friendMsg').textContent='✓ Copy হয়েছে — এখন বন্ধুকে পাঠান।'}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){$('friendMsg').textContent=t})}else{$('friendMsg').textContent=t}};
+// Certificate
+window.certMake=function(){var c=$('certCanvas'),x=c.getContext('2d');var light=document.documentElement.dataset.theme==='light';
+x.fillStyle=light?'#f7fbf3':'#0d2416';x.fillRect(0,0,1000,620);x.strokeStyle='#f5c542';x.lineWidth=10;x.strokeRect(28,28,944,564);
+x.textAlign='center';x.fillStyle='#a3e635';x.font='bold 34px system-ui';x.fillText('AGRi Elite Arena',500,105);
+x.fillStyle=light?'#12261a':'#eef7f0';x.font='bold 52px system-ui';x.fillText('Completion Certificate',500,185);
+x.font='26px system-ui';x.fillText('This is to celebrate',500,250);
+x.fillStyle='#f5c542';x.font='bold 46px system-ui';x.fillText(($('certName').value.trim()||'Student Name').slice(0,42),500,320);
+x.fillStyle=light?'#43584a':'#b9cfbe';x.font='27px system-ui';x.fillText('for completing '+($('certCourse').value.trim()||'a study challenge').slice(0,52),500,385);
+x.font='22px system-ui';x.fillText(new Date().toLocaleDateString('en-GB'),500,470);
+x.font='19px system-ui';x.fillText('AGRi completion badge — not a university certificate',500,540)};
+window.certDownload=function(){certMake();var a=document.createElement('a');a.download='agri-completion-certificate.png';a.href=$('certCanvas').toDataURL('image/png');a.click()};
+certMake();
+})();
+</script></body></html>
