@@ -1,5 +1,1 @@
-[[redirects]]
-  from = "/*"
-  to = "https://agri-elite-arena.pages.dev/:splat"
-  status = 301
-  force = true
+# Netlify stays online as a mirror; canonical tags point to https://agri-elite-arena.pages.dev/ as the main site. No redirect.
