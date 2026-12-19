@@ -41,8 +41,8 @@ footer{padding:26px 0 40px;color:#5b7268;font-size:14px}
 <main class="wrap">
 <div class="grid">
 <div class="card mint"><div class="label"><span class="dot"></span>এখন live পড়ছে</div><div class="big" id="live">—</div><div class="note">আসল সংখ্যা, সাথে সাথে বদলায়</div></div>
-<div class="card gold"><div class="label">মোট page visit</div><div class="big" id="total">—</div><div class="note">GoatCounter থেকে আসল সংখ্যা</div></div>
-<div class="card"><div class="label">আজকের visit</div><div class="big" id="today">—</div><div class="note" id="todayNote">Admin login থাকলে দেখাবে</div></div>
+<div class="card gold"><div class="label">সর্বমোট hit (GoatCounter, শুরু থেকে)</div><div class="big" id="total">—</div><div class="note">সব page + click event মিলিয়ে — তাই নিচের page-ভিত্তিক যোগফলের চেয়ে বেশি</div></div>
+<div class="card"><div class="label">আজকের visit (Supabase counter, Asia/Dhaka)</div><div class="big" id="today">—</div><div class="note" id="todayNote">Admin login থাকলে দেখাবে</div></div>
 <div class="card"><div class="label">Login করা student</div><div class="big" id="students">—</div><div class="note" id="studentsNote">Admin login থাকলে দেখাবে</div></div>
 </div>
 
@@ -55,10 +55,10 @@ footer{padding:26px 0 40px;color:#5b7268;font-size:14px}
 <a class="btn alt" href="https://agrielite.goatcounter.com/" target="_blank" rel="noopener">GoatCounter বিস্তারিত</a>
 </div>
 
-<h2>কোন page কতবার দেখা হয়েছে</h2>
+<h2>কোন page কতবার (GoatCounter, শুরু থেকে, শুধু এই ১০ page)</h2><p class="note">এই যোগফল উপরের সর্বমোটের সমান হবে না: সর্বমোটে অন্য page ও click event-ও আছে। Admin panel-এর সংখ্যা আলাদা counter (Supabase) থেকে, শুধু শেষ ৩০ দিনের — তাই সেটাও মিলবে না, দুটোই নিজ নিজ হিসাবে ঠিক।</p>
 <table><thead><tr><th>Page</th><th></th><th class="num">Visit</th></tr></thead><tbody id="pages"><tr><td colspan="3">লোড হচ্ছে…</td></tr></tbody></table>
 
-<h2>শেষ ৭ দিনের visit</h2>
+<h2>শেষ ৭ দিনের visit (Supabase counter, Asia/Dhaka তারিখ)</h2>
 <div class="chart" id="chart"><p class="note">Admin হিসেবে login করা থাকলে প্রতিদিনের আসল chart এখানে আসবে। না থাকলে উপরের GoatCounter বোতামে প্রতিদিনের হিসাব দেখো।</p></div>
 
 <h2>Device ভাগ</h2>
@@ -101,11 +101,10 @@ var since=new Date(Date.now()-7*864e5).toISOString();
 fetch(C.url+'/rest/v1/page_views?select=path,device,created_at&created_at=gte.'+since+'&limit=10000',{headers:H})
 .then(function(r){return r.ok?r.json():[]}).then(function(rows){
 if(!rows.length)return;
-var today=new Date().toDateString(),t=0,days={},dev={};
-rows.forEach(function(r){var d=new Date(r.created_at);if(d.toDateString()===today)t++;
-var key=d.toISOString().slice(0,10);days[key]=(days[key]||0)+1;dev[r.device||'unknown']=(dev[r.device||'unknown']||0)+1});
+var dk=function(d){return d.toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'})},today=dk(new Date()),t=0,days={},dev={};
+rows.forEach(function(r){var d=new Date(r.created_at),key=dk(d);if(key===today)t++;days[key]=(days[key]||0)+1;dev[r.device||'unknown']=(dev[r.device||'unknown']||0)+1});
 document.getElementById('today').textContent=fmt(t);
-document.getElementById('todayNote').textContent='আজ, আসল সংখ্যা';
+document.getElementById('todayNote').textContent='আজ '+today+' (Asia/Dhaka), Supabase counter';
 var keys=Object.keys(days).sort(),mx=Math.max.apply(null,keys.map(function(k){return days[k]}));
 document.getElementById('chart').innerHTML=keys.map(function(k){return '<div class="col"><i style="height:'+Math.max(8,Math.round(days[k]/mx*105))+'px"></i>'+bn(k.slice(8))+'/'+bn(k.slice(5,7))+'<br><b>'+fmt(days[k])+'</b></div>'}).join('');
 document.getElementById('device').innerHTML=Object.keys(dev).map(function(d){return '<b>'+d+'</b>: '+fmt(dev[d])}).join(' &nbsp;·&nbsp; ');
