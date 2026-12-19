@@ -1,16 +1,20 @@
 /* AGRi live online pill: anonymous Supabase Realtime presence count only.
-   No name, account, IP or personal data is sent or shown. Hidden below 3. */
+   No name, account, IP or personal data is sent or shown. Always visible:
+   real live count from 1 visitor, "Live" fallback if connection fails. */
 (function () {
   var pill = document.getElementById('livePill');
   var text = document.getElementById('livePillText');
-  if (!pill || !text || navigator.doNotTrack === '1') return;
+  if (!pill || !text) return;
+  var bn = function (n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); };
+  var showLive = function () { text.textContent = 'Live'; pill.hidden = false; };
+  var show = function (n) {
+    if (n >= 1) { text.textContent = bn(n) + ' জন এখন পড়ছে'; pill.hidden = false; }
+    else { showLive(); }
+  };
+  showLive();
+  if (navigator.doNotTrack === '1') return;
   var cfg = window.AGRI_CFG;
   if (!cfg || !cfg.url || !cfg.key) return;
-  var bn = function (n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); };
-  var show = function (n) {
-    if (n >= 3) { text.textContent = bn(n) + ' জন এখন পড়ছে'; pill.hidden = false; }
-    else { pill.hidden = true; }
-  };
   try {
     var host = cfg.url.replace(/^https?:\/\//, '');
     var ws = new WebSocket('wss://' + host + '/realtime/v1/websocket?apikey=' + encodeURIComponent(cfg.key) + '&vsn=1.0.0');
@@ -41,10 +45,11 @@
         show(Object.keys(presences).length);
       }
     };
-    ws.onerror = function () { pill.hidden = true; };
+    ws.onerror = showLive;
+    ws.onclose = showLive;
     setInterval(function () {
       if (ws.readyState === 1) ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++ref) }));
     }, 25000);
     window.addEventListener('pagehide', function () { try { ws.close(); } catch (e) {} });
-  } catch (e) { pill.hidden = true; }
+  } catch (e) { showLive(); }
 })();
