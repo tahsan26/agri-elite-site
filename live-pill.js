@@ -1,0 +1,50 @@
+/* AGRi live online pill: anonymous Supabase Realtime presence count only.
+   No name, account, IP or personal data is sent or shown. Hidden below 3. */
+(function () {
+  var pill = document.getElementById('livePill');
+  var text = document.getElementById('livePillText');
+  if (!pill || !text || navigator.doNotTrack === '1') return;
+  var cfg = window.AGRI_CFG;
+  if (!cfg || !cfg.url || !cfg.key) return;
+  var bn = function (n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); };
+  var show = function (n) {
+    if (n >= 3) { text.textContent = bn(n) + ' জন এখন পড়ছে'; pill.hidden = false; }
+    else { pill.hidden = true; }
+  };
+  try {
+    var host = cfg.url.replace(/^https?:\/\//, '');
+    var ws = new WebSocket('wss://' + host + '/realtime/v1/websocket?apikey=' + encodeURIComponent(cfg.key) + '&vsn=1.0.0');
+    var topic = 'realtime:agri-live-presence';
+    var key = 'anon-' + Math.random().toString(36).slice(2, 10);
+    var presences = {};
+    var ref = 0;
+    var send = function (event, payload) {
+      ws.send(JSON.stringify({ topic: topic, event: event, payload: payload || {}, ref: String(++ref) }));
+    };
+    ws.onopen = function () {
+      send('phx_join', { config: { broadcast: { self: false }, presence: { key: key } } });
+    };
+    ws.onmessage = function (ev) {
+      var msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      if (msg.event === 'phx_reply' && msg.payload && msg.payload.status === 'ok' && !ws._tracked) {
+        ws._tracked = true;
+        send('presence', { event: 'track', payload: { online_at: new Date().toISOString() } });
+      }
+      if (msg.event === 'presence_state') {
+        presences = msg.payload || {};
+        show(Object.keys(presences).length);
+      }
+      if (msg.event === 'presence_diff' && msg.payload) {
+        var joins = msg.payload.joins || {}, leaves = msg.payload.leaves || {};
+        Object.keys(joins).forEach(function (k) { presences[k] = joins[k]; });
+        Object.keys(leaves).forEach(function (k) { delete presences[k]; });
+        show(Object.keys(presences).length);
+      }
+    };
+    ws.onerror = function () { pill.hidden = true; };
+    setInterval(function () {
+      if (ws.readyState === 1) ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++ref) }));
+    }, 25000);
+    window.addEventListener('pagehide', function () { try { ws.close(); } catch (e) {} });
+  } catch (e) { pill.hidden = true; }
+})();
