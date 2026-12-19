@@ -29,6 +29,16 @@ iframe.pv{width:100%;height:300px;border:1px solid var(--line);border-radius:10p
 .stu-tools{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px}
 .stu-av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#0a5c3f,#12805c);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}
 .stu-name{display:flex;gap:10px;align-items:center;min-width:180px}.stu-name small{display:block;color:var(--mute)}
+.stu-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.stu-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:16px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.stu-card .hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.stu-card .stu-av{width:52px;height:52px;font-size:18px}
+.stu-card h3{margin:0;font-size:18px;line-height:1.25;word-break:break-word}
+.stu-card .em{color:var(--mute);font-size:14px;word-break:break-all}
+.stu-card .ln{font-size:15.5px;padding:7px 0;border-top:1px dashed var(--line)}
+.stu-card .ln b{color:var(--g)}
+.stu-view{display:flex;gap:8px}.stu-view .btn.on{background:var(--g2);outline:2px solid var(--gold)}
+@media(max-width:800px){.stu-cards{grid-template-columns:1fr}main{padding:14px}.stu-tools{grid-template-columns:1fr}}
 @media(max-width:800px){.stu-tools{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){#app.on{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;gap:4px}aside b,aside .me{width:100%;padding:4px 8px}.grid2{grid-template-columns:1fr}}
 </style></head><body>
@@ -187,14 +197,23 @@ V.students=async function(){
  function ago(ms){if(!ms)return'—';var d=Math.floor((now-ms)/864e5);return d<1?'today':d==1?'yesterday':d+' days ago'}
  function rows(list){return list.map(function(p){var u=us[p.id]||{q:0,s:0,m:0,last:0};var av=p.avatar_url?'<img class="stu-av" src="'+esc(p.avatar_url)+'" alt="">':'<span class="stu-av">'+ini(p.full_name)+'</span>';
   return'<tr><td><div class="stu-name">'+av+'<div><b>'+esc(p.full_name||'(no name)')+'</b><small>'+esc(p.email||'email profile-এ নেই')+'</small></div></div></td><td>'+esc(p.university||'—')+'<br><small style="color:var(--mute)">'+esc(p.department||'')+'</small></td><td>'+esc(p.academic_year||'—')+'<br><small style="color:var(--mute)">'+esc(p.semester||'')+'</small></td><td>'+fmtd(p.created_at)+'</td><td>'+u.q+' quiz<br><small style="color:var(--mute)">avg '+(u.q?Math.round(u.s/u.q):0)+'% · '+u.m+' min study</small></td><td>'+ago(u.last)+'</td><td><span class="tag '+(p.status=='active'?'published':'draft')+'">'+esc(p.role||'student')+' · '+esc(p.status||'')+'</span></td></tr>'}).join('')||'<tr><td class="empty" colspan="7">কোনো student পাওয়া যায়নি।</td></tr>'}
- $('main').innerHTML='<div class="top"><h2>🎓 Students</h2><button class="btn s" id="stu-csv">Export CSV</button></div>'
+ function cards(list){return list.map(function(p){var u=us[p.id]||{q:0,s:0,m:0,last:0};var av=p.avatar_url?'<img class="stu-av" src="'+esc(p.avatar_url)+'" alt="">':'<span class="stu-av">'+ini(p.full_name)+'</span>';
+  return'<div class="stu-card"><div class="hd">'+av+'<div><h3>'+esc(p.full_name||'(no name)')+'</h3><div class="em">'+esc(p.email||'email profile-এ নেই')+'</div></div></div>'
+  +'<div class="ln">🏫 <b>'+esc(p.department||'Department দেওয়া নেই')+'</b>'+(p.university?'<br><span style="color:var(--mute)">'+esc(p.university)+'</span>':'')+'</div>'
+  +'<div class="ln">📚 Year/Semester: <b>'+esc([p.academic_year,p.semester].filter(Boolean).join(' · ')||'দেওয়া নেই')+'</b></div>'
+  +'<div class="ln">🕐 Last active: <b>'+ago(u.last)+'</b> <span style="color:var(--mute)">· '+u.q+' quiz · avg '+(u.q?Math.round(u.s/u.q):0)+'% · '+u.m+' min study</span></div>'
+  +'<div class="ln">📅 Joined: '+fmtd(p.created_at)+' &nbsp;<span class="tag '+(p.status=='active'?'published':'draft')+'">'+esc(p.role||'student')+' · '+esc(p.status||'')+'</span></div></div>'}).join('')||'<div class="empty">কোনো student পাওয়া যায়নি।</div>'}
+ var stuView=localStorage.getItem('stu-view')||(innerWidth<=800?'cards':'table');
+ $('main').innerHTML='<div class="top"><h2>🎓 Students</h2><div class="row"><div class="stu-view"><button class="btn s" id="stu-v-cards">🪪 সহজ Card</button><button class="btn s" id="stu-v-table">📋 Table</button></div><button class="btn s" id="stu-csv" title="Excel-এ খোলার মতো file download">⬇ Excel file (CSV)</button></div></div>'
  +'<div class="panel" style="background:linear-gradient(135deg,#06281d,#0a5c3f);color:#fff;border:1px solid #f5c542;border-radius:16px"><b style="font-size:18px">Login করা student-দের সব তথ্য এক জায়গায়</b><p style="margin:6px 0 0;opacity:.92">নাম, university, department, year/semester, যোগ দেওয়ার তারিখ আর quiz/study activity (শেষ ৯০ দিন)। Password বা IP এখানে নেই।</p></div>'
  +'<div class="cards"><div class="stat"><b>'+stu.length+'</b><span>মোট student account</span></div><div class="stat"><b>'+active7+'</b><span>শেষ ৭ দিনে active</span></div><div class="stat"><b>'+new30+'</b><span>শেষ ৩০ দিনে নতুন</span></div><div class="stat"><b>'+P.length+'</b><span>সব account (admin সহ)</span></div></div>'
  +'<div class="stu-tools"><input id="stu-q" placeholder="🔍 নাম / email / university / department খুঁজুন…"><select id="stu-role"><option value="">সব role</option>'+['student','moderator','editor','admin','owner'].map(function(r){return'<option>'+r+'</option>'}).join('')+'</select><select id="stu-status"><option value="">সব status</option><option>active</option><option>suspended</option></select><select id="stu-sem"><option value="">সব semester</option>'+sems.map(function(x){return'<option>'+esc(x)+'</option>'}).join('')+'</select></div>'
- +'<div class="panel"><table><tr><th>Student</th><th>University / Dept</th><th>Year / Semester</th><th>Joined</th><th>Activity (90d)</th><th>Last active</th><th>Role · Status</th></tr><tbody id="stu-body">'+rows(P)+'</tbody></table><p style="color:var(--mute);font-size:13px" id="stu-count"></p></div>';
+ +'<p style="color:var(--mute);font-size:13.5px;margin:0 0 12px">সহজে দেখতে <b>🪪 সহজ Card</b> চাপুন — মোবাইলে এটাই আগে খুলবে। <b>CSV</b> মানে Excel-এ খোলার মতো file, দরকার হলে download করে রাখার জন্য; না লাগলে চাপার দরকার নেই।</p><div id="stu-cards" class="stu-cards"></div><div class="panel" id="stu-tablewrap"><table><tr><th>Student</th><th>University / Dept</th><th>Year / Semester</th><th>Joined</th><th>Activity (90d)</th><th>Last active</th><th>Role · Status</th></tr><tbody id="stu-body"></tbody></table></div><p style="color:var(--mute);font-size:13px" id="stu-count"></p>';
  function filt(){var q=$('stu-q').value.toLowerCase(),r=$('stu-role').value,st=$('stu-status').value,se=$('stu-sem').value;
   var list=P.filter(function(p){return(!r||(p.role||'student')==r)&&(!st||p.status==st)&&(!se||p.semester==se)&&(!q||[p.full_name,p.email,p.university,p.department,p.academic_year,p.semester].join(' ').toLowerCase().indexOf(q)>-1)});
-  $('stu-body').innerHTML=rows(list);$('stu-count').textContent=list.length+' জন দেখাচ্ছে (মোট '+P.length+')';return list}
+  $('stu-body').innerHTML=rows(list);$('stu-cards').innerHTML=cards(list);$('stu-cards').style.display=stuView=='cards'?'grid':'none';$('stu-tablewrap').style.display=stuView=='cards'?'none':'block';$('stu-v-cards').classList.toggle('on',stuView=='cards');$('stu-v-table').classList.toggle('on',stuView=='table');$('stu-count').textContent=list.length+' জন দেখাচ্ছে (মোট '+P.length+')';return list}
+ $('stu-v-cards').onclick=function(){stuView='cards';localStorage.setItem('stu-view',stuView);filt()};
+ $('stu-v-table').onclick=function(){stuView='table';localStorage.setItem('stu-view',stuView);filt()};
  ['stu-q','stu-role','stu-status','stu-sem'].forEach(function(id){$(id).oninput=filt;$(id).onchange=filt});filt();
  $('stu-csv').onclick=function(){var list=filt();var csv=[['name','email','university','department','year','semester','role','status','joined','quizzes_90d','avg_score','study_min_90d','last_active']].concat(list.map(function(p){var u=us[p.id]||{q:0,s:0,m:0,last:0};return[p.full_name||'',p.email||'',p.university||'',p.department||'',p.academic_year||'',p.semester||'',p.role||'student',p.status||'',(p.created_at||'').slice(0,10),u.q,u.q?Math.round(u.s/u.q):0,u.m,u.last?new Date(u.last).toISOString().slice(0,10):'']})).map(function(r){return r.map(csvq).join(',')}).join('\n');dl('agri-students-'+new Date().toISOString().slice(0,10)+'.csv','﻿'+csv,'text/csv')}};
 
